@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HASH_SCRIPT'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data: blob:">
+<meta name="cartao" content="CARTAO_BASE64">
+<title>Florescer</title>
+<style>{{estilo.css}}{{presente.css}}</style>
+<canvas id="screen" aria-label="Rosa tridimensional feita de declarações de amor. Arraste para girar e use a roda para aproximar."></canvas>
+
+
+<main id="studio" hidden>
+<section id="paper">
+<header><div class="ornament" aria-hidden="true">✧</div><h1>Florescer</h1>
+<p>Uma declaração de amor em 100 idiomas.</p></header>
+<div id="fields">
+<label for="to">Para quem? <small>opcional</small></label>
+<input id="to" placeholder="Nome de quem você ama" maxlength="28" autocomplete="off" dir="auto">
+<label for="note">Sua mensagem <small id="count">0 / 140</small></label>
+<textarea id="note" rows="3" placeholder="Escreva uma dedicatória…" maxlength="140" dir="auto" autocomplete="off"></textarea>
+<label for="from">De quem? <small>opcional</small></label>
+<input id="from" placeholder="Seu nome" maxlength="28" autocomplete="off" dir="auto">
+<button class="primary" id="generate"><svg viewBox="0 0 24 24"><path d="M9 15L15 9M8 10L5 13A4 4 0 0 0 11 19L14 16M10 8L13 5A4 4 0 0 1 19 11L16 14"/></svg>Gerar link</button>
+</div>
+<div id="delivery" hidden>
+<h2>Seu presente</h2>
+<p id="hint"></p><input type="text" autocomplete="off" readonly id="url" aria-label="Link do presente">
+<button class="primary" id="copy">Copiar link</button>
+<div class="duo"><button id="native">Compartilhar</button><a id="whats" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+<button id="offline">Baixar presente em HTML</button>
+<button id="back">← Voltar à dedicatória</button>
+</div>
+<div class="duo" id="actions">
+<button id="video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10L21 7V17L15 14"/></svg>Baixar vídeo</button>
+<button id="photo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.3"/><path d="M4 18L10 13L13 16L17 11L21 16"/></svg>Baixar imagem</button></div>
+<p id="notice" role="status"></p>
+<button id="source">Baixar código-fonte (.zip)</button>
+</section>
+<button id="preview"><svg viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z"/></svg>Ver presente</button>
+</main>
+<button hidden id="edit">← Editar dedicatória</button>
+<button class="corner" id="full" aria-label="Tela cheia" title="Tela cheia (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+<button class="corner" id="more" aria-label="Opções" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor"><circle cx="4" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="20" cy="12" r="1.3"/></svg></button>
+<nav hidden id="menu" aria-label="Opções">
+<button id="personalize">Criar um presente</button><button id="save"><svg viewBox="0 0 24 24"><path d="M12 3V16L7 11M12 16L17 11M3 16V21H21V16"/></svg>Exportar Reel</button>
+<button id="mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21"/></svg>Live Coding <span id="mark">C</span></button>
+<button id="restart"><svg viewBox="0 0 24 24"><path d="M4 5V11H10M4 11A8 8 0 1 1 6 18"/></svg>Reiniciar animação <kbd>R</kbd></button>
+</nav>
+<div id="panel" hidden><p role="status"></p><button id="cancel">Cancelar</button></div>
+<script id="kit" type="application/octet-stream">PACOTE_FONTES</script>
+<script>
+'use strict';
+{{idiomas.js}}{{motor.js}}{{botanica.js}}{{gpu.js}}{{cinema.js}}{{presente.js}}{{controles.js}}
+
+{{mp4.js}}{{entrega.js}}</script>
+</html>
+
+
+

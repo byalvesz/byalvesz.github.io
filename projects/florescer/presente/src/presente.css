@@ -1,0 +1,45 @@
+body.compose .corner,body.compose #menu{display:none}
+body.compose #screen{cursor:default}
+#studio{position:fixed;inset:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#693144 transparent}
+#paper{position:relative;width:min(420px,38vw);margin-left:max(6vw,calc(28vw - 210px));min-height:100%;padding:28px 0;display:flex;flex-direction:column;justify-content:center}
+h1,h2,p{margin:0}h1{font:italic clamp(52px,5.6vw,88px)/1 Georgia,serif;letter-spacing:-.06em;color:#ffe1cd}
+header p{font:17px/1.45 Georgia,serif;color:#e4bfb5;margin:10px 0 26px}
+.ornament{color:#efab7b;display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:7px}
+.ornament:after{content:"";width:86px;height:1px;background:linear-gradient(90deg,#e99870aa,transparent)}
+label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:7px}
+small{color:#c9a6ab;font-size:12px;font-weight:400}
+input,textarea{width:100%;color:#fff1de;background:#2d17237d;border:1px solid #ffc2ac33;border-radius:12px;outline:none;font:15px/1.42 "Segoe UI",sans-serif;padding:12px 15px;display:block;resize:none;margin-bottom:17px}
+input::placeholder,textarea::placeholder{color:#b0909c}
+input:focus,textarea:focus{border-color:#e3978c}
+#studio button,#studio a,#edit{justify-content:center;text-decoration:none;color:inherit;border-radius:40px;min-height:44px;gap:8px}
+#studio .primary{background:linear-gradient(115deg,#ffcfb5,#ff9da6);color:#370d1c;width:100%;font-weight:650;font-size:15px;margin:7px 0 0;min-height:48px;box-shadow:0 9px 32px #e55b7821}
+#studio button:hover,#studio a:hover,#edit:hover{filter:brightness(1.14);background-color:#efb1ae18}
+.duo{display:flex;gap:10px;margin-top:12px}
+.duo>*{display:flex;align-items:center;flex:1;border:1px solid #ffc0b542}
+#studio #source{color:#caa8ab;font-size:12px;align-self:center;margin-top:8px;min-height:33px}
+#preview,#edit{position:absolute;left:72%;transform:translateX(-50%);bottom:7%;border:1px solid #ffcebd4a;padding:0 22px;background:#250d1b99;backdrop-filter:blur(9px);white-space:nowrap}
+#edit{position:fixed;left:20px;top:16px;transform:none;bottom:auto;font-size:13px}
+#panel{z-index:4}
+#delivery h2{font:italic 29px Georgia,serif}
+#hint,#notice{font-size:13px;line-height:1.5;color:#ebc8be;margin-top:10px}
+#notice:empty{display:none}
+#delivery input{margin:12px 0}
+#delivery>button{width:100%;font-size:13px}
+#delivery #offline{margin-top:9px;border:1px solid #ffcab449}
+#delivery #offline.primary{font-size:15px}
+#studio .duo:has(> [hidden]:first-child + [hidden]){display:none}
+@media(max-width:770px){
+ #studio{background:linear-gradient(transparent 12vh,#100711eb 36vh,#0e0611 65vh)}
+ #paper{margin:auto;width:min(88vw,430px);padding:35vh 0 24px;min-height:0}
+ #preview{left:50%;top:27.5vh;bottom:auto;min-height:36px!important;font-size:13px}
+ .ornament{display:none}h1{text-align:center;font-size:47px}
+ header p{text-align:center;font-size:15px;margin:6px 0 18px}
+ input,textarea{font-size:16px;margin-bottom:12px;padding:9px 13px}
+ textarea{height:78px}.duo button{font-size:13px}
+ #paper:has(#delivery:not([hidden])){padding-top:34vh}
+}
+@media(min-width:771px) and (max-height:700px){
+ #paper{padding:15px 0}h1{font-size:50px}.ornament{display:none}
+ header p{margin:8px 0 16px}input,textarea{padding:9px 13px;margin-bottom:10px}textarea{height:74px}
+}
+
