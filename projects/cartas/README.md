@@ -1,4 +1,4 @@
-# Carta Digital 5.0
+# Carta Digital
 
 Escreva uma carta para alguém. Ao tocar na tela, as palavras se juntam em um envelope que guarda sua mensagem.
 
@@ -6,7 +6,7 @@ Escreva uma carta para alguém. Ao tocar na tela, as palavras se juntam em um en
 
 ## Para usar
 
-- **Carta Digital 5.0** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/cartas/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Carta-Digital)
+- **Carta Digital** · [Abrir experiência](https://byalvesz.github.io/projects/cartas/) · [Baixar para usar no computador](https://byalvesz.github.io/?baixar=Carta-Digital)
 
 Abra **Carta-Digital.html** com dois cliques no navegador.
 
