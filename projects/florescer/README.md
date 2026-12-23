@@ -1,34 +1,26 @@
 # Florescer
 
-*Eu te amo em 100 idiomas* · I love you in 100 languages
+Uma rosa se abre com “Eu te amo” em 100 idiomas. Explore as pétalas ou faça um presente com uma dedicatória.
 
-A stem rises, leaves unfold and fragments of language gather into a rose. Each petal opens at its own pace. After the bloom, the flower keeps moving, and a quick turn scatters particles that drift back into place.
+<img src="previa.jpg" width="400" alt="Rosa formada por palavras em tons de vermelho">
 
-## Choose an edition
+## Para usar
 
-| Edition | What to expect | Guide in Portuguese |
-| --- | --- | --- |
-| [Original](original/) | Watch the rose grow, explore the petals and reveal the shader code behind the animation. | [Controles e exportação](original/README.md) |
-| [Personalized gift](presente/) | Add a recipient, a short dedication and a signature. All fields are optional. The flower and its 100 languages are fixed. | [Personalizar e compartilhar](presente/README.md) |
+- **Original** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/florescer/original/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Florescer)
+- **Presente personalizado** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/florescer/presente/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Florescer-Presente)
 
-## Open and explore
+Abra **Florescer.html** ou **Florescer-Presente.html** com dois cliques no navegador.
 
-Download the repository ZIP and extract it. Inside `projects/florescer/`, open `original/index.html` or `presente/index.html` in a browser with WebGL 2. Each HTML file also works on its own. The interface is in Brazilian Portuguese.
+Na versão original, arraste para girar e use o zoom para ler as palavras. Use um navegador com WebGL 2.
 
-Drag to rotate, scroll to zoom and press **0** to reset the camera. **R** restarts the bloom, **F** toggles fullscreen and **H** hides the controls. Press **C** to see excerpts from the active shader typed in sync with the flower.
+Em **Presente personalizado**, preencha os campos que quiser e escolha **Ver presente**. Para enviar sem internet, use **Gerar link** e baixe o presente em HTML.
 
-## Send a gift
+[Controles da rosa](original/README.md) · [Como enviar o presente](presente/README.md)
 
-Select **Ver presente** to preview. When running offline, choose **Gerar link → Baixar presente em HTML** to save a self-contained gift. You can also download a vertical MP4 or a PNG card.
+A mensagem não é criptografada. Quem receber o link ou arquivo personalizado poderá lê-la.
 
-When hosted, the gift edition can encode a message in the URL fragment. Anyone with that link or downloaded file can read or change the message. Avoid sensitive information and keep personalized files out of the repository.
+## Para quem desenvolve
 
-## How it works
+[Baixar código-fonte](https://github.com/joaoalvesz/creative-experiences/raw/refs/heads/main/projects/florescer/downloads/Florescer-Codigo.zip)
 
-JavaScript generates the particles and word positions. WebGL 2 and GLSL animate them, and Canvas draws the text and lighting. MP4 export requires a compatible H.264 encoder through WebCodecs.
-
-Each edition includes its own source files. After editing, run `node src/montar.cjs` from that edition's directory to rebuild the standalone HTML. Node.js is optional for development only.
-
-Both directories are ready for static hosting. With GitHub Pages serving the repository root, the entry points are `projects/florescer/original/` and `projects/florescer/presente/` under the site's base URL.
-
-[Back to the collection](../../README.md)
+[Voltar à coleção](../../README.md)
