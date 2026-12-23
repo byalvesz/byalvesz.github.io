@@ -2,7 +2,7 @@
 
 Experiências interativas para abrir no navegador ou enviar a alguém.
 
-[Abrir a coleção](https://joaoalvesz.github.io/creative-experiences/)
+[Abrir a coleção](https://byalvesz.github.io/)
 
 ## [Florescer](projects/florescer/)
 
@@ -10,8 +10,8 @@ Experiências interativas para abrir no navegador ou enviar a alguém.
 
 Uma rosa se abre com “Eu te amo” em 100 idiomas. Explore as pétalas ou faça um presente com uma dedicatória.
 
-- **Original** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/florescer/original/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Florescer)
-- **Presente personalizado** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/florescer/presente/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Florescer-Presente)
+- **Original** · [Abrir experiência](https://byalvesz.github.io/projects/florescer/original/) · [Baixar para usar no computador](https://byalvesz.github.io/?baixar=Florescer)
+- **Presente personalizado** · [Abrir experiência](https://byalvesz.github.io/projects/florescer/presente/) · [Baixar para usar no computador](https://byalvesz.github.io/?baixar=Florescer-Presente)
 
 ## [Carta Digital](projects/cartas/)
 
@@ -19,7 +19,7 @@ Uma rosa se abre com “Eu te amo” em 100 idiomas. Explore as pétalas ou faç
 
 Escreva uma carta para alguém. Ao tocar na tela, as palavras se juntam em um envelope que guarda sua mensagem.
 
-- **Carta Digital 5.0** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/cartas/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Carta-Digital)
+- **Carta Digital** · [Abrir experiência](https://byalvesz.github.io/projects/cartas/) · [Baixar para usar no computador](https://byalvesz.github.io/?baixar=Carta-Digital)
 
 Abra o arquivo com dois cliques. Não precisa instalar nada.
 
