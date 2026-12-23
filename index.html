@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Experiences</title>
+<link rel="stylesheet" href="colecao.css">
+<main class="">
+<small>@joaoalvesz</small>
+<h1>Creative Experiences</h1>
+<p>Escolha uma experiência para abrir no navegador. Para usar sem internet, baixe o arquivo e abra com dois cliques.</p>
+<div class="list"><article><img src="projects/florescer/previa.jpg" alt="Rosa formada por palavras em tons de vermelho" width="800" height="500">
+ <div><h2>Florescer</h2><p>Uma rosa se abre com “Eu te amo” em 100 idiomas. Explore as pétalas ou faça um presente com uma dedicatória.</p><section id="Florescer">
+ <h3>Original</h3>
+ <a class="open" href="projects/florescer/original/index.html">Abrir experiência <span aria-hidden="true">↗</span></a>
+ <a class="get" download="Florescer.html" href="projects/florescer/original/index.html"><span aria-hidden="true">↓</span> Baixar para usar no computador</a>
+ </section><section id="Florescer-Presente">
+ <h3>Presente personalizado</h3>
+ <a class="open" href="projects/florescer/presente/index.html">Abrir experiência <span aria-hidden="true">↗</span></a>
+ <a class="get" download="Florescer-Presente.html" href="projects/florescer/presente/index.html"><span aria-hidden="true">↓</span> Baixar para usar no computador</a>
+ </section></div></article><article><img src="projects/cartas/previa.jpg" alt="Envelope dourado formado por letras" width="800" height="500">
+ <div><h2>Carta Digital</h2><p>Escreva uma carta para alguém. Ao tocar na tela, as palavras se juntam em um envelope que guarda sua mensagem.</p><section id="Carta-Digital">
+ <h3>Carta Digital 5.0</h3>
+ <a class="open" href="projects/cartas/index.html">Abrir experiência <span aria-hidden="true">↗</span></a>
+ <a class="get" download="Carta-Digital.html" href="projects/cartas/index.html"><span aria-hidden="true">↓</span> Baixar para usar no computador</a>
+ </section></div></article></div>
+<footer><details><summary>Para quem desenvolve</summary><a download href="projects/florescer/downloads/Florescer-Codigo.zip">Baixar código-fonte · Florescer</a><a download href="projects/cartas/downloads/Carta-Digital-Codigo.zip">Baixar código-fonte · Carta Digital</a></details></footer>
+</main><script>if(location.protocol==='file:'){const script=document.createElement('script');script.src='offline.js';document.body.append(script)}</script>
+<script>
+const selection=new URLSearchParams(location.search).get('baixar');
+const link=Array.from(document.querySelectorAll('a.get[download]')).find(a=>a.download===selection+'.html');
+if(link){
+ link.closest('section').scrollIntoView({block:'center'});
+ link.focus({preventScroll:true});
+ link.click();
+}
+</script></html>
