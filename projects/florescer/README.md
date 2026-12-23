@@ -6,8 +6,8 @@ Uma rosa se abre com “Eu te amo” em 100 idiomas. Explore as pétalas ou faç
 
 ## Para usar
 
-- **Original** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/florescer/original/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Florescer)
-- **Presente personalizado** · [Abrir experiência](https://joaoalvesz.github.io/creative-experiences/projects/florescer/presente/) · [Baixar para usar no computador](https://joaoalvesz.github.io/creative-experiences/?baixar=Florescer-Presente)
+- **Original** · [Abrir experiência](https://byalvesz.github.io/projects/florescer/original/) · [Baixar para usar no computador](https://byalvesz.github.io/?baixar=Florescer)
+- **Presente personalizado** · [Abrir experiência](https://byalvesz.github.io/projects/florescer/presente/) · [Baixar para usar no computador](https://byalvesz.github.io/?baixar=Florescer-Presente)
 
 Abra **Florescer.html** ou **Florescer-Presente.html** com dois cliques no navegador.
 
