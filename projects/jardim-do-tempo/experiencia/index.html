@@ -27,7 +27,7 @@ input,.units{border:1px solid var(--hair);background:#ffefdf07;border-radius:14p
 #names{display:flex;gap:12px;margin:0 0 15px}#names label{flex:1;min-width:0}#names input{margin-top:6px;min-height:46px;font:16px system-ui}
 .primary{background:linear-gradient(105deg,#ffdcc5,#f5b6ac);color:#351a29;width:100%;font-weight:600;height:55px;font-size:16px}.primary:hover{background:#ffe1ca}
 #err{color:#ffbeb6;margin:0 0 12px}#err:empty{display:none}
-#film{position:fixed;inset:0;pointer-events:none;text-align:center}
+#film{position:fixed;inset:0;pointer-events:none;text-align:center;overflow:clip}
 #counter:before{content:"";position:absolute;inset:-50% -70%;background:radial-gradient(ellipse,#160d21bd,transparent 70%);z-index:-1}#counter{position:absolute;isolation:isolate;left:50%;transform:translateX(-50%);bottom:6%;text-shadow:0 1px 14px #120819,0 2px 6px #120819;font-size:clamp(34px,6vh,74px);font-variant-numeric:tabular-nums;white-space:nowrap}
 #counter small{display:block;margin-top:6px;text-transform:uppercase;letter-spacing:.33em;font-size:12px}
 #ribbon{position:absolute;left:50%;top:calc(var(--mid) + 8.3*var(--unit));transform:translate(-50%,-50%);font:italic 600 clamp(11px,1.86*var(--unit),24px) Georgia;color:#482037;white-space:nowrap;background:linear-gradient(90deg,#d99787,#ffe2be 23%,#ffe6c9 70%,#d09285);border:1px solid #ffe4c5;border-radius:45%;padding:.35em 1.3em;box-shadow:0 3px 8px #350e2777}
@@ -52,7 +52,8 @@ body{background:#ffdeca}
 #scenery{position:absolute;inset:0}
 main{z-index:1}
 main:before{content:"";position:absolute;inset:-10% -40%;background:radial-gradient(ellipse,#fff3deee 10%,#ffecd5c2 43%,transparent 71%);z-index:-1;pointer-events:none}
-.intro{overflow-x:hidden}
+html{overflow-x:hidden}
+body.intro{overflow-x:clip}
 #full{background:#fff5e566}
 .kicker:before,.kicker:after{background:#97495d99}
 #optional,label,legend,p,#err{color:#532e43}
@@ -507,6 +508,7 @@ in vec4 shade;
 in vec3 spot;
 out vec4 frag;
 uniform int pass;
+uniform vec4 screen;
 float hash(vec2 p){vec3 a=fract(p.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float noise(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -516,6 +518,14 @@ void main(){
  vec2 p=spot.xz;
  float grain=noise(p*1.7)*.17+noise(p*6.5)*.09+noise(p*19.)*.058-.166;
  float haze=smoothstep(17.,58.,-p.y);
+ // Keep the grass texture anchored to the meadow across the portrait foreground.
+ if(screen.x>screen.y){
+  float edge=1.-smoothstep(.0,.34,gl_FragCoord.y*screen.y/screen.z);
+  if(edge>0.){
+   vec2 turf=vec2(p.x+.18*p.y+.012*sin(18.*p.y+9.*p.x),p.y);
+   grain+=edge*((noise(turf*vec2(94.,23.))-.5)*.115+(noise(turf*vec2(42.,12.))-.5)*.095);
+  }
+ }
  col+=vec3(.86,1.,.46)*grain*(1.-.86*haze);
  col=mix(col,vec3(.845,.725,.696),.38*haze);
  }else if(pass==2){
@@ -781,8 +791,12 @@ function message({u,n}){
 const END=24.5,COUNT_END=13.5,units=[['hora','horas'],['dia','dias'],['mês','meses'],['ano','anos']]
 let W,H,U,portrait,mid,quality=1,last=0,startTime=0,playing=false,data=null,selected=3,scale=.51
 function resize(){
- let w=canvas.clientWidth,h=canvas.clientHeight,d=min(devicePixelRatio,2.25,2050/max(w,h))
- W=canvas.width=Math.round(w*d);H=canvas.height=Math.round(h*d);gl.viewport(0,0,W,H);landscape()
+ const {width:w,height:h}=canvas.getBoundingClientRect()
+ if(!w||!h)return
+ const d=min(devicePixelRatio,2.25,2050/max(w,h))
+ const width=Math.ceil(w*d),height=Math.ceil(h*d)
+ if(width===W&&height===H)return
+ W=canvas.width=width;H=canvas.height=height;gl.viewport(0,0,W,H);landscape()
  portrait=h>=w;U=min(H,W*1.12);mid=portrait?.46:h<630?.43:.465
  document.documentElement.style.setProperty('--mid',mid*100+'%')
  document.documentElement.style.setProperty('--unit',U/d/100+'px')
@@ -815,12 +829,11 @@ let preview=t<0,slide=ease(3.16,13.24,t),rise=ease(8.31,13.38,t)
  gl.drawArrays(gl.POINTS,0,preview||t<2.44?Math.min(48000,capacity):t<13.58?sourceCount:capacity)
  if(preview)return
  let prog=clamp(t/COUNT_END),fraction=.17*prog+.83*prog**2.46
- $('verse').style.opacity=ease(2,3.4,t)*(1-ease(9.4,11,t))
- const hours=data.days<=1
- let v=prog===1?data.total:Math.floor(data.total*fraction)
- let word=unit(hours?0:1,v)
- if(!hours)word+=' · '+fmt(v)+(v===1?' flor':' flores')
- else if(v===24)word+=' · 1 flor'
+ // The verse follows the garden timeline, including single-unit dedications.
+ $('verse').style.opacity=ease(1.4,2.8,t)*(1-ease(11.6,COUNT_END,t))
+ const hours=data.days<1
+ let v=prog===1||data.total===1?data.total:Math.floor(data.total*fraction)
+ let word=hours?unit(0,v):(v===1?'flor':'flores')
  if(v!==data.v||word!==data.word){$('digits').textContent=fmt(v);$('unit').textContent=word;data.v=v;data.word=word}
  $('counter').style.opacity=1-ease(15.15,16.7,t)
  $('ribbon').style.opacity=ease(19.28,20.22,t)
@@ -840,6 +853,8 @@ function frame(now){
  requestAnimationFrame(frame)
 }
 window.addEventListener('resize',resize)
+new ResizeObserver(resize).observe(canvas)
+window.visualViewport?.addEventListener('resize',resize)
 let paused
 document.addEventListener('visibilitychange',()=>{if(document.hidden)paused=performance.now();else if(playing&&paused)startTime+=performance.now()-paused})
 // Inputs and links
@@ -858,7 +873,7 @@ function parse(n,u,a='',b=''){
  n=Number(n.replaceAll('.',''));u=Number(u)
  let total=n*[1,1,30,365][u]
  if(!Number.isSafeInteger(total)||n<1)return null
- return {n,u,days:u===0?n/24:total,total:u===0?(n<=24?n:Math.floor(n/24)):(total===1?24:total),a:(a||'').trim().slice(0,24),b:(b||'').trim().slice(0,24)}
+ return {n,u,days:u===0?n/24:total,total:u===0&&n>=24?Math.floor(n/24):total,a:(a||'').trim().slice(0,24),b:(b||'').trim().slice(0,24)}
 }
 // Only embed a canonical public ID. Ignore unrelated parameters and anchors.
 function parseSong(raw){
